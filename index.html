@@ -67,7 +67,7 @@ layout: default
   </div>
 </section>
 
-{% assign latest = site.notes | concat: site.outputs | sort: "date" | reverse %}
+{% assign latest = site.notes | where_exp: "note", "note.lang != 'ja'" | concat: site.outputs | sort: "date" | reverse %}
 {% if latest.size > 0 %}
 <section class="section">
   <div class="wrap">

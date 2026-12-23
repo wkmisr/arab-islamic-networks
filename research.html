@@ -9,7 +9,7 @@ permalink: /research/
 
   <section id="blog">
     <h2 class="year-head">Blog</h2>
-    {% assign notes = site.notes | sort: "date" | reverse %}
+    {% assign notes = site.notes | where_exp: "note", "note.lang != 'ja'" | sort: "date" | reverse %}
     {% if notes.size > 0 %}
     <ul class="log">
       {% for n in notes %}
