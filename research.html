@@ -63,13 +63,25 @@ permalink: /research/
       {% for o in pubs %}
       <li>
         <div class="margin">
-          <time datetime="{{ o.date | date_to_xmlschema }}">{{ o.date | date: "%-d %b %Y" }}</time>
+          <time datetime="{{ o.date | date_to_xmlschema }}">{% if o.date_label %}{{ o.date_label }}{% else %}{{ o.date | date: "%-d %b %Y" }}{% endif %}</time>
           {% if o.kind %}<p>{{ o.kind }}</p>{% endif %}
         </div>
         <div>
-          <h3>{% if o.link %}<a href="{{ o.link }}">{{ o.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</a>{% else %}{{ o.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% endif %}</h3>
-          <p>{{ o.speaker }}. {{ o.venue }}.</p>
-          {% if o.summary != "" %}<p>{{ o.summary }}</p>{% endif %}
+          {% if o.parts %}
+          <h3>{{ o.speaker }} · {{ o.title }}</h3>
+          <p><cite>{{ o.collection_title }}</cite> · <a href="{{ o.link }}">{{ o.version }}</a></p>
+          <p>{{ o.venue }}</p>
+          <dl class="publication-parts">
+            {% for part in o.parts %}
+            <dt>{{ part.label }} · {{ part.pages }}</dt>
+            <dd><a href="{{ o.link }}">{{ part.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</a></dd>
+            {% endfor %}
+          </dl>
+          {% else %}
+            <h3>{% if o.link %}<a href="{{ o.link }}">{{ o.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</a>{% else %}{{ o.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% endif %}</h3>
+            <p>{{ o.speaker }}. {{ o.venue }}.</p>
+            {% if o.summary != "" %}<p>{{ o.summary }}</p>{% endif %}
+          {% endif %}
         </div>
       </li>
       {% endfor %}

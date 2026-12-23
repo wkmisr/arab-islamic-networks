@@ -119,6 +119,12 @@ details a { font-family: var(--sans); font-size: .92rem; }
 .log p { margin: 0; max-width: 40rem; }
 .year-head { margin: 2.5rem 0 .5rem; font-size: 1.1rem; color: var(--muted); font-weight: 600; }
 
+.publication-parts { margin: 1rem 0 0; max-width: 40rem; }
+.publication-parts dt { margin-top: 1rem; font: 600 .92rem/1.4 var(--sans); color: var(--muted); }
+.publication-parts dd { margin: .2rem 0 0; line-height: 1.45; }
+.publication-parts a { color: var(--ink); text-decoration: none; }
+.publication-parts a:hover, .publication-parts a:focus-visible { color: var(--lapis); text-decoration: underline; }
+
 /* Long-form text */
 .prose { max-width: 40rem; padding-block: clamp(2rem, 5vw, 3.5rem); }
 .prose h1 { font-size: clamp(2rem, 4vw, 2.6rem); line-height: 1.15; margin: 0 0 1.25rem; font-weight: 600; }
