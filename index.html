@@ -2,7 +2,6 @@
 layout: default
 ---
 <section class="hero">
-  {% include network.svg %}
   <div class="wrap hero-grid">
     <div class="hero-text">
       <p class="project-name">Comparative Studies on Arab-Islamic Social Networks Based on Integrated Biographical Databases</p>
@@ -14,10 +13,13 @@ layout: default
         {% if site.links.repository != "" %}<a class="btn" href="{{ site.links.repository }}">View on GitHub</a>{% endif %}
       </p>
     </div>
-    <figure class="plate">
+    <img class="hero-mark" src="{{ '/assets/logo-mark.svg' | relative_url }}" alt="" width="320" height="320">
+  </div>
+  <div class="wrap">
+    <div class="plate">
       <p class="plate-ar" lang="ar" dir="rtl">الضوء اللامع لأهل القرن التاسع</p>
-      <figcaption><i>al-Ḍawʾ al-Lāmiʿ li-ahl al-qarn al-tāsiʿ</i><br>Shams al-Dīn al-Sakhāwī (d. 902/1497)<br><span>The first source to be encoded</span></figcaption>
-    </figure>
+      <p class="plate-note"><i>al-Ḍawʾ al-Lāmiʿ li-ahl al-qarn al-tāsiʿ</i><br>Shams al-Dīn al-Sakhāwī (d. 902/1497)<br><span>The first source to be encoded</span></p>
+    </div>
   </div>
 </section>
 
@@ -92,7 +94,7 @@ layout: default
 </section>
 {% endif %}
 
-<section class="section alt">
+<section class="section">
   <div class="wrap">
     <h2>Recent events</h2>
     <ul class="log">
